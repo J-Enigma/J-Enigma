@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Octocrylene Breaks Down Into Benzophenone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --cream: #F2EFE6;
+    --page-bg: #d9d5c9;
+    --ink: #111111;
+    --blue: #2B4CE0;
+    --stone: #8A8578;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--page-bg);
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .card {
+    position: relative;
+    width: 420px;
+    height: 747px;
+    background: var(--cream);
+    border: 5px solid #000;
+    border-radius: 18px;
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.97);
+    animation: card-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  }
+
+  @keyframes card-in {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ---------- Title ---------- */
+  .title {
+    text-transform: uppercase;
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.5px;
+    text-align: left;
+  }
+
+  .title .line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .title .line span {
+    display: block;
+    opacity: 0;
+    transform: translateY(100%);
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  }
+
+  @keyframes rise-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .title .line1 span { animation-delay: 0.1s; }
+  .title .line2 span { animation-delay: 0.27s; }
+  .title .line3 span { animation-delay: 0.44s; }
+
+  .title .l1 { color: var(--ink); font-size: 44px; letter-spacing: -1px; }
+  .title .l2 { color: var(--ink); font-size: 33px; margin-top: 6px; letter-spacing: -0.5px; }
+  .title .l3 { color: var(--blue); font-size: 43px; margin-top: 6px; letter-spacing: -1px; }
+
+  /* ---------- Diagram row ---------- */
+  .diagram {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 56px;
+  }
+
+  .tube-wrap {
+    opacity: 0;
+    transform: scale(0.4) rotate(-8deg);
+    animation: pop-in 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    animation-delay: 0.7s;
+  }
+
+  @keyframes pop-in {
+    60% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .arrow-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fade-up 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    animation-delay: 0.95s;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .arrow-stack .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .arrow-line {
+    width: 0;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: draw-arrow 0.5s ease-out forwards;
+    animation-delay: 1.15s;
+  }
+
+  @keyframes draw-arrow {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .molecule-wrap {
+    opacity: 0;
+    transform: translateX(14px);
+    animation: slide-fade-in 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    animation-delay: 1.3s;
+  }
+
+  @keyframes slide-fade-in {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: auto;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #444;
+    opacity: 0;
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    animation-delay: 1.6s;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="title">
+      <span class="line line1"><span class="l1">Octocrylene</span></span>
+      <span class="line line2"><span class="l2">Breaks down into</span></span>
+      <span class="line line3"><span class="l3">Benzophenone</span></span>
+    </div>
+
+    <div class="diagram">
+      <!-- Sunscreen tube -->
+      <div class="tube-wrap">
+        <svg width="92" height="115" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- cap -->
+          <rect x="42" y="4" width="36" height="16" rx="4" fill="#8A8578" stroke="#2B4CE0" stroke-width="4"/>
+          <!-- neck -->
+          <rect x="48" y="18" width="24" height="10" fill="#8A8578" stroke="#2B4CE0" stroke-width="4"/>
+          <!-- tapered body -->
+          <path d="M30 28 H90 L100 60 V128 Q100 138 90 138 H30 Q20 138 20 128 V60 Z"
+                fill="#8A8578" stroke="#2B4CE0" stroke-width="4" stroke-linejoin="round"/>
+          <!-- crimped bottom seal -->
+          <path d="M22 128 Q60 118 98 128" stroke="#2B4CE0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="30" y="134" width="60" height="10" rx="3" fill="#8A8578" stroke="#2B4CE0" stroke-width="4"/>
+          <!-- sun icon -->
+          <g stroke="#2B4CE0" stroke-width="3.5" stroke-linecap="round">
+            <circle cx="60" cy="80" r="12" fill="#8A8578" stroke="#2B4CE0" stroke-width="3.5"/>
+            <line x1="60" y1="58" x2="60" y2="50"/>
+            <line x1="60" y1="102" x2="60" y2="110"/>
+            <line x1="38" y1="80" x2="30" y2="80"/>
+            <line x1="90" y1="80" x2="98" y2="80"/>
+            <line x1="44.5" y1="64.5" x2="38.5" y2="58.5"/>
+            <line x1="75.5" y1="64.5" x2="81.5" y2="58.5"/>
+            <line x1="44.5" y1="95.5" x2="38.5" y2="101.5"/>
+            <line x1="75.5" y1="95.5" x2="81.5" y2="101.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Breaks down to + arrow -->
+      <div class="arrow-stack">
+        <div class="label">BREAKS DOWN TO</div>
+        <svg width="46" height="18" viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line class="arrow-line" x1="2" y1="12" x2="46" y2="12" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+          <path d="M40 3 L54 12 L40 21" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Benzophenone molecule -->
+      <div class="molecule-wrap">
+        <svg width="130" height="95" viewBox="0 0 150 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- bonds to rings -->
+          <line x1="60" y1="55" x2="42" y2="55" stroke="#2B4CE0" stroke-width="3.5"/>
+          <line x1="90" y1="55" x2="108" y2="55" stroke="#2B4CE0" stroke-width="3.5"/>
+          <!-- C=O double bond -->
+          <line x1="75" y1="55" x2="75" y2="30" stroke="#111" stroke-width="3.5"/>
+          <line x1="70" y1="55" x2="70" y2="32" stroke="#111" stroke-width="3.5"/>
+          <circle cx="75" cy="20" r="7" fill="#2B4CE0"/>
+          <!-- central carbon -->
+          <circle cx="75" cy="55" r="4" fill="#111"/>
+
+          <!-- left hexagon -->
+          <polygon points="21,55 30.5,38.5 49.5,38.5 59,55 49.5,71.5 30.5,71.5"
+                   fill="#8A8578" stroke="#2B4CE0" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- right hexagon -->
+          <polygon points="91,55 100.5,38.5 119.5,38.5 129,55 119.5,71.5 100.5,71.5"
+                   fill="#8A8578" stroke="#2B4CE0" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">SOURCE: IARC MONOGRAPHS</div>
+  </div>
+
+</body>
+</html>
