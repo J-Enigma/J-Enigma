@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IARC Classification</title>
+<style>
+  :root {
+    --cream: #F2EFE6;
+    --bg: #d9d5c9;
+    --ink: #111111;
+    --gold: #E0AC3F;
+    --blue: #2B4CE0;
+    --red: #E8503A;
+    --orange: #E8873A;
+    --gray: #9B9B9B;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    color: var(--ink);
+  }
+
+  .card {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    max-height: 95vh;
+    max-width: 480px;
+    width: auto;
+    height: 95vh;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 4px;
+    padding: 5% 6%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @media (max-width: 480px) {
+    .card { width: 90vw; height: auto; max-height: none; }
+  }
+
+  /* ---------- Replay button ---------- */
+  .replay-btn {
+    position: absolute;
+    top: 3.5%;
+    right: 4%;
+    z-index: 10;
+    font-family: inherit;
+    font-size: clamp(9px, 2vw, 11px);
+    letter-spacing: 0.05em;
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.3em 0.7em;
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .replay-btn:hover { opacity: 1; transform: translateY(-1px); }
+  .replay-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Eyebrow ---------- */
+  .eyebrow {
+    text-align: center;
+    font-size: clamp(11px, 2.6vw, 14px);
+    letter-spacing: 0.25em;
+    font-weight: 600;
+    margin: 0 0 6%;
+    opacity: 0;
+    animation: fade-in 0.5s ease forwards;
+    animation-delay: 0.1s;
+  }
+
+  /* ---------- Hero row ---------- */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 5%;
+    margin-bottom: 8%;
+  }
+
+  .badge-wrap {
+    flex: 0 0 40%;
+    width: 40%;
+    aspect-ratio: 1 / 1;
+    opacity: 0;
+    transform: scale(0);
+    animation: badge-in 0.7s cubic-bezier(.34,1.56,.64,1) forwards;
+    animation-delay: 0.3s;
+  }
+
+  .badge {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 4px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: badge-pulse 3.4s ease-in-out infinite;
+    animation-delay: 3.2s;
+  }
+
+  .badge span {
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 11vw, 56px);
+    color: var(--ink);
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.6);
+    animation: badge-text-in 0.4s ease forwards;
+    animation-delay: 0.85s;
+  }
+
+  .headline {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05em;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  .headline div {
+    opacity: 0;
+    transform: translateX(30px);
+    animation: line-in 0.5s ease forwards;
+  }
+
+  .headline .l1 {
+    color: var(--blue);
+    font-size: clamp(18px, 6vw, 26px);
+    animation-delay: 1.05s;
+  }
+  .headline .l2 {
+    color: var(--ink);
+    font-size: clamp(16px, 5.2vw, 22px);
+    animation-delay: 1.17s;
+  }
+  .headline .l3 {
+    color: var(--ink);
+    font-size: clamp(16px, 5.2vw, 22px);
+    animation-delay: 1.29s;
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    opacity: 0;
+    animation: fade-in 0.5s ease forwards;
+    animation-delay: 1.5s;
+    margin-top: auto;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 4%;
+    padding: 4% 5%;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .legend-row:last-child { border-bottom: none; }
+
+  .legend-dot {
+    flex: 0 0 auto;
+    width: clamp(14px, 5vw, 22px);
+    height: clamp(14px, 5vw, 22px);
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    opacity: 0;
+    transform: scale(0);
+    animation: dot-in 0.4s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+
+  .legend-label {
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    font-weight: 700;
+    font-size: clamp(11px, 3.4vw, 15px);
+    opacity: 0;
+    transform: translateX(-24px);
+    animation: label-in 0.45s ease forwards;
+  }
+
+  .legend-row:nth-child(1) .legend-dot  { background: var(--red);    animation-delay: 1.65s; }
+  .legend-row:nth-child(1) .legend-label{ animation-delay: 1.72s; }
+  .legend-row:nth-child(2) .legend-dot  { background: var(--orange); animation-delay: 1.80s; }
+  .legend-row:nth-child(2) .legend-label{ animation-delay: 1.87s; }
+  .legend-row:nth-child(3) .legend-dot  { background: var(--gold);   animation-delay: 1.95s; }
+  .legend-row:nth-child(3) .legend-label{ animation-delay: 2.02s; }
+  .legend-row:nth-child(4) .legend-dot  { background: var(--blue);   animation-delay: 2.10s; }
+  .legend-row:nth-child(4) .legend-label{ animation-delay: 2.17s; }
+  .legend-row:nth-child(5) .legend-dot  { background: var(--gray);   animation-delay: 2.25s; }
+  .legend-row:nth-child(5) .legend-label{ animation-delay: 2.32s; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    text-align: center;
+    font-size: clamp(9px, 2.4vw, 11px);
+    letter-spacing: 0.15em;
+    margin-top: 6%;
+    opacity: 0;
+    animation: fade-in 0.5s ease forwards;
+    animation-delay: 2.6s;
+  }
+
+  /* ---------- Keyframes ---------- */
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes badge-in {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes badge-text-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes line-in {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes dot-in {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes label-in {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(224, 172, 63, 0); }
+    50%      { box-shadow: 0 0 18px 6px rgba(224, 172, 63, 0.55); }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow, .badge-wrap, .badge span, .headline div,
+    .legend, .legend-dot, .legend-label, .footer {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    .badge { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <button class="replay-btn" id="replayBtn" type="button">&#8635; Replay</button>
+
+    <p class="eyebrow">IARC CLASSIFICATION</p>
+
+    <div class="hero">
+      <div class="badge-wrap">
+        <div class="badge">
+          <span>2B</span>
+        </div>
+      </div>
+      <div class="headline">
+        <div class="l1">Possibly</div>
+        <div class="l2">Carcinogenic</div>
+        <div class="l3">to Humans</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-row">
+        <span class="legend-dot"></span>
+        <span class="legend-label">1 - Carcinogenic to humans</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-dot"></span>
+        <span class="legend-label">2A - Probably carcinogenic</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-dot"></span>
+        <span class="legend-label">2B - Possibly carcinogenic</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-dot"></span>
+        <span class="legend-label">3 - Not classifiable</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-dot"></span>
+        <span class="legend-label">4 - Probably not carcinogenic</span>
+      </div>
+    </div>
+
+    <p class="footer">SOURCE: IARC</p>
+  </div>
+
+<script>
+  (function () {
+    function bindReplay() {
+      var btn = document.getElementById('replayBtn');
+      btn.addEventListener('click', function () {
+        var oldCard = document.getElementById('card');
+        var newCard = oldCard.cloneNode(true);
+        oldCard.parentNode.replaceChild(newCard, oldCard);
+        bindReplay();
+      });
+    }
+    bindReplay();
+  })();
+</script>
+
+</body>
+</html>
