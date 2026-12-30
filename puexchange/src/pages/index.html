@@ -1,0 +1,85 @@
+<!-- title: PU Exchange | Sell gift cards and crypto for naira -->
+<!-- description: See what your gift card or crypto is worth in naira, sell it, and pay your bills from one app. -->
+<section class="band red hero"><div class="wrap">
+  <div class="copy">
+    <h1>Trade. Pay. Done.</h1>
+    <p class="lead">Sell your gift cards and crypto for naira, then pay for power, data and TV. All in one app.</p>
+    {{stores}}
+  </div>
+  <div class="stage">
+    <img src="assets/hero.webp" width="860" height="1396" alt="Man in a PU Exchange T-shirt holding a phone" fetchpriority="high">
+    <form class="calc" id="calc">
+      <h2>What will I get?</h2>
+      <div class="tabs" role="group" aria-label="What are you selling?">
+        <button type="button" data-mode="gift" aria-pressed="true">Gift card</button>
+        <button type="button" data-mode="crypto" aria-pressed="false">Crypto</button>
+      </div>
+      <div id="gift-fields" style="display:grid;gap:14px">
+        <div><label for="card">Card</label><select id="card"></select></div>
+        <div><label for="version">Country and type</label><select id="version"></select></div>
+      </div>
+      <div><label for="amount" id="amount-label">Card value</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" aria-describedby="detail"></div>
+      <div class="pay" aria-live="polite">
+        <p>You receive</p>
+        <output id="payout" for="card version amount">₦–</output>
+        <p id="detail"></p>
+      </div>
+      <button class="btn" id="sell">Sell this card</button>
+      <p class="small muted">Rates from 30 December 2026. Your final rate is confirmed when you trade.</p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band dark movers" aria-label="Rates that rose most"><div class="wrap">
+  <strong>Up in 24 hours</strong>
+  <ul id="movers"></ul>
+  <a class="link" href="rates.html">All rates</a>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>One app for three jobs</h2></div>
+  <ul class="services">
+    <li><img src="assets/giftcards.webp" width="762" height="558" alt="Man in headphones relaxing with his phone" loading="lazy" style="object-position:50% 100%">
+      <h3>Sell gift cards</h3><p>Turn unused Apple, Amazon, Steam, Xbox and other cards into naira, or buy one at a good rate.</p><a class="link" href="rates.html">See gift card rates</a></li>
+    <li><img src="assets/crypto.webp" width="762" height="558" alt="Woman on a sofa looking at her phone" loading="lazy">
+      <h3>Buy and sell crypto</h3><p>Trade Bitcoin, Ethereum, USDT and more. Sales of $500 or more get our best rate.</p><a class="link" href="rates.html#crypto">See crypto rates</a></li>
+    <li><img src="assets/bills.webp" width="762" height="473" alt="Smiling man in glasses and headphones using his phone" loading="lazy" style="object-position:50% 0">
+      <h3>Pay bills</h3><p>Buy airtime and data, pay for electricity, and renew DStv or GOtv without leaving the app.</p><a class="link" href="https://app.puexchange.com/register">Create an account</a></li>
+  </ul>
+</div></section>
+
+<section class="band blush"><div class="wrap">
+  <div class="head"><h2>Start in three steps</h2></div>
+  <ol class="steps">
+    <li><h3>1. Create your account</h3><p>Download the app and sign up with your name, email and phone number.</p><img src="assets/screen-account.webp" width="520" height="532" alt="Create account screen" loading="lazy"></li>
+    <li><h3>2. Pick what to do</h3><p>Sell a card, trade crypto, buy data or pay a bill from one screen.</p><img src="assets/screen-services.webp" width="520" height="434" alt="Services screen with data, airtime, TV and electricity" loading="lazy"></li>
+    <li><h3>3. Track every naira</h3><p>Each trade and payment is listed in your history with its status.</p><img src="assets/screen-history.webp" width="520" height="434" alt="Transaction history screen" loading="lazy"></li>
+  </ol>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <div class="head"><h2>What we promise on every trade</h2></div>
+  <div class="facts">
+    <div><h3>15 minutes</h3><p>We hold your rate for this long once you start. We don’t quote high and settle low.</p></div>
+    <div><h3>No wallet hold</h3><p>Your bank transfer runs as soon as the trade is approved, not in a next-day batch.</p></div>
+    <div><h3>A real reason</h3><p>If a card is declined, you see why, along with the image we checked it against.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>What users say</h2><a class="link" href="https://www.trustpilot.com/review/puexchange.com">Read reviews on Trustpilot</a></div>
+  <div class="quotes">
+    <figure><blockquote>“Honestly you’re the best ever in this exchange business. I’ve met many vendors but you’re my final bus stop bro. Swift payment, you be A1, fastest response, na you win pass. I commot cap for you bro. Keep it up”</blockquote><figcaption>Duru Charles, App Store</figcaption></figure>
+    <figure><blockquote>“Thank you PUEXCHANGE for being sincere and transparent. You have offered the highest trading rates so far in this business for 3 years with you, we never had a mix story nor messy trade.”</blockquote><figcaption>Conquer FX, Play Store</figcaption></figure>
+    <figure><blockquote>“PU exchange or nothing, your rate blow my mind like, I can’t stop trading with you guys”</blockquote><figcaption>Nwabueze Harrison, Play Store</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band blush"><div class="wrap split start">
+  <div class="stack"><h2>Questions people ask first</h2><p><a class="link" href="faqs.html">See all FAQs</a></p></div>
+  <div>
+    <details open><summary>Is the rate on the site what I’ll be paid?</summary><p>Listed rates are indicative and confirmed when you trade. Once you start, your rate is held for 15 minutes.</p></details>
+    <details><summary>Why do two cards of the same value pay differently?</summary><p>Rates depend on card type and country. A physical card with its receipt usually pays more than an e-code of the same value.</p></details>
+    <details><summary>What do I need before I can withdraw?</summary><p>You need a verified account. Submitting your NIN and BVN raises you to Tier 2, which supports withdrawals of up to ₦20,000,000 a day.</p></details>
+  </div>
+</div></section>
